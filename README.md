@@ -6,6 +6,9 @@
 
 [![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)](https://developer.apple.com/swift/)
 [![SwiftUI](https://img.shields.io/badge/SwiftUI-blue?style=flat-square&logo=swift)](https://developer.apple.com/xcode/swiftui/)
+[![Core ML](https://img.shields.io/badge/Core%20ML-000000?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com/documentation/coreml)
+[![SwiftData](https://img.shields.io/badge/SwiftData-0A84FF?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com/xcode/swiftdata/)
+[![CloudKit](https://img.shields.io/badge/CloudKit-38BDF8?style=flat-square&logo=icloud&logoColor=white)](https://developer.apple.com/icloud/cloudkit/)
 
 [Overview](#overview) • [Challenges at a Glance](#challenges-at-a-glance) • [Getting started](#getting-started) • [Repository Structure](#repository-structure)
 
@@ -24,7 +27,7 @@ This repository documents my time embracing the Apple ecosystem—spanning both 
 **GO BIG, OR GO HOME!** ✨
 
 > [!NOTE]
-> Each challenge folder contains its own detailed `README.md` with a deeper breakdown of the code, concepts, and screenshots.
+> Challenges 0–4 contain self-contained projects with their own detailed `README.md`, code breakdowns, and screenshots. Challenges 5 and 6 (the Final Challenge) are curated showcase folders linking to Sortla's public team repository and documenting Digitale's private final-challenge project.
 
 <br clear="both"/>
 
@@ -37,6 +40,8 @@ This repository documents my time embracing the Apple ecosystem—spanning both 
 | 2 | [`AppleAcademy-Ch02-ContactsAppRemix`](./AppleAcademy-Ch02-ContactsAppRemix) | Contacts | `Dictionary(grouping:)`, sectioned `List`, toolbar, search |
 | 3 | [`AppleAcademy-Ch03-Nutrition`](./AppleAcademy-Ch03-Nutrition) | Numo (Gym Nutrition Tracker) | Modular architecture, SwiftUI, health goals |
 | 4 | [`AppleAcademy-Ch04-iStack`](./AppleAcademy-Ch04-iStack) | Distill (iPadOS Painting App) | `CoreGraphics`, `PencilKit`, `AVFoundation`, iPadOS UI |
+| 5 | [`AppleAcademy-Ch05-Sortla`](./AppleAcademy-Ch05-Sortla) | Sortla (Smart Waste-Sorting Kiosk) | YOLOv8 Core ML, `BeliefEngine`, AprilTag gating, Private Cloud Compute judge |
+| 6 (Final) | [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale) | Digitale (Family Screen-Time Deals) | Swift 6, SwiftData migrations, CloudKit sync, Vision & Core ML, CI guardrails |
 
 ## Challenge Summaries
 
@@ -54,6 +59,12 @@ An iOS application designed to help gym-goers track their daily nutrition. It em
 
 ### Challenge 4 — Distill (iPadOS Painting & Multimedia)
 An iPadOS application combining CoreGraphics and PencilKit for a responsive canvas, alongside AVFoundation for a rich media experience.
+
+### Challenge 5 — Sortla (Smart Waste-Sorting Kiosk)
+Built with a 5-person team around Bali's three-bin waste rules ([`JavohirMX/waste-sort`](https://github.com/JavohirMX/waste-sort)). Pairs on-device Core ML YOLOv8 segmentation with a multi-frame `BeliefEngine`, fail-closed AprilTag lid gating, and a log-only Private Cloud Compute judge for auditable retraining exports. See [`AppleAcademy-Ch05-Sortla`](./AppleAcademy-Ch05-Sortla).
+
+### Challenge 6 (Final Challenge) — Digitale (Family Screen-Time Agreements)
+Our final Sunrise Challenge project (`cocolemon`), built by a 6-person team to help parents and children co-create screen-time deals instead of fighting over lockouts. An iPad landscape-first Swift 6 app with zero third-party SDKs, versioned SwiftData migrations, hardened CloudKit sync, multi-developer CI guardrails, and interactive deal sealing ([`digitaleapp.vercel.app`](https://digitaleapp.vercel.app)). See [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale).
 
 ## Getting started
 
@@ -84,6 +95,16 @@ open AppleAcademy-Ch04-iStack/Distill/Distill.xcodeproj
 
 3. Pick a simulator (iPhone or iPad) and press **⌘ R** to run.
 
+To explore **Challenge 5 (Sortla)** locally from its public team repository:
+
+```bash
+git clone https://github.com/JavohirMX/waste-sort.git
+open waste-sort/waste-sort.xcodeproj
+```
+
+> [!NOTE]
+> **Challenge 6 (Digitale)** lives in a private team repository (`cocolemon`); you can explore its architecture, visuals, and engineering breakdown in [`AppleAcademy-Ch06-Digitale/README.md`](./AppleAcademy-Ch06-Digitale/README.md) and at [digitaleapp.vercel.app](https://digitaleapp.vercel.app).
+
 ## Repository Structure
 
 ```
@@ -92,5 +113,7 @@ My_Apple-Developer-Academy_Journey/
 ├── AppleAcademy-Ch01-HelpAnAcademyFriend/
 ├── AppleAcademy-Ch02-ContactsAppRemix/
 ├── AppleAcademy-Ch03-Nutrition/
-└── AppleAcademy-Ch04-iStack/
+├── AppleAcademy-Ch04-iStack/
+├── AppleAcademy-Ch05-Sortla/
+└── AppleAcademy-Ch06-Digitale/
 ```
