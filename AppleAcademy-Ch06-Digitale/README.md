@@ -97,40 +97,36 @@ flowchart LR
   pr --> ci["GitHub Actions CI (xcode-27 iPad Pro)"]
 ```
 
+### What `AGENTS.md` Enforced & Why
+
+| Failure Mode (6-Dev Team + AI) | Rule / Skill in `AGENTS.md` | Why It Mattered |
+|---|---|---|
+| AI code slop, over-abstraction & SOLID/MVVM drift | `clean-code-guard` + `ponytail` (later distilled with `test-guard` into `digitale-review`) | Kept diffs minimal (YAGNI — e.g., an enum case instead of a premature protocol), enforced strict View/ViewModel/Model boundaries, and made every PR easy for a teammate to explain |
+| Bloated or tautological AI-generated tests | `test-guard` + `swift-testing-expert` (folded into `digitale-review`) | Enforced behavior-named Swift Testing (`@Test`/`#expect`) checking real caller behavior with zero sleeps, zero network flakiness, and zero test-the-implementation noise |
+| Outdated pre-iOS 27 / Swift 6.4 API hallucinations | *"Look them up, don't recall them"* + `swiftui-expert-skill` + `swift-concurrency` | Required verifying Apple symbols in Xcode docs, Apple Markdown docs, WWDC transcripts, or `.swiftinterface` SDK headers under `@MainActor` default isolation |
+| Hardcoded styles, PII leaks, wrong terms & broken signing | `scripts/check.sh` via `.claude/settings.json` `PostToolUse` hook + `xcode-27` CI | Caught 8 recurring mistakes mechanically on every edit (`Edit`, `Write`, Xcode MCP writes) before a human ever opened the PR |
+| Unreviewable mega-diffs & unverified "it passes" claims | Plan-first (3+ files), ~200-line step cap, `RenderPreview`, simulator walkthroughs & read-only git default | Forced small explainable steps, visual `#Preview` + iPad landscape/Dynamic Type checks, and explicit human approval before any git write |
+| Prompt bloat & inconsistent agent setups across teammates | Token-budgeted `AGENTS.md` (`CLAUDE.md` → `@AGENTS.md`) + vendored `.agents/skills/` (`skills-lock.json`) | Kept every line lean (*"add a rule only after an agent repeats a mistake; route to skills, never paste them"*) so every teammate's Claude Code or Codex ran the exact same versioned rules |
+
+### How the System Worked in Practice
+
 1. **Token-Budgeted Single Source of Truth (`AGENTS.md` + `CLAUDE.md`)**
-   - `CLAUDE.md` loads `@AGENTS.md` directly so every agent reads one concise, version-controlled rulebook (*"add a rule only after an agent repeats a mistake; route to skills, never paste skill content here; update via reviewed commits"*).
-   - Encodes the **Swift 6.4** concurrency defaults (`SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, `SWIFT_APPROACHABLE_CONCURRENCY = YES`, zero third-party SDKs), feature-sliced MVVM layout (`Views/`, `ViewModels/`, `Models/`), strict domain vocabulary (`Child`, `Parent`, `Deal`, `Rule`, `Topic`, `Story`, `Quiz`, `Seal`, `Check-in`), Figma `[DONE]`-frame gating, and settled choices in `docs/decisions.md`.
+   - `CLAUDE.md` loads `@AGENTS.md` directly so every agent reads one concise, version-controlled rulebook encoding **Swift 6.4** concurrency defaults (`SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, `SWIFT_APPROACHABLE_CONCURRENCY = YES`, zero third-party SDKs), feature-sliced MVVM (`Views/`, `ViewModels/`, `Models/`), strict domain vocabulary (`Child`, `Parent`, `Deal`, `Rule`, `Topic`, `Story`, `Quiz`, `Seal`, `Check-in`), Figma `[DONE]`-frame gating, and settled choices in `docs/decisions.md`.
 
-2. **Real-Time Mechanical Guardrails (`scripts/check.sh` + `.claude/settings.json` `PostToolUse` Hook)**
-   - Wired `scripts/check.sh --hook` to run automatically after every `Edit`, `Write`, `XcodeWrite`, and `XcodeUpdate` tool call—and across all tracked Swift files in CI—blocking 8 failure classes immediately:
-     - Hardcoded SwiftUI style values outside `DesignSystem/Tokens/` (raw `.padding`, `.font(.system(size:))`, RGB `Color(...)`, `spacing:`, `cornerRadius:`, `frame(width:/height:)`)
-     - ViewModels importing `SwiftUI` (keeping business logic cleanly unit-testable)
-     - Missing `#Preview` blocks in `Views/`
-     - Vague type names (`Manager`, `Helper`, `Utils`, `Common`, `Handler`)
-     - Logging calls (`print`, `debugPrint`, `dump`, `NSLog`) in app code (zero children's personal data in logs)
-     - Off-glossary vocabulary (`kid` instead of `child`)
-     - Stale `*Placeholder.swift` files once a real Swift file lands in a feature folder
-     - Hardcoded `DEVELOPMENT_TEAM` signing overrides in `project.pbxproj`
+2. **Vendored, Hash-Locked Team Skills (`.agents/skills/` + `skills-lock.json`)**
+   - Originally vendored 6 pinned MIT-licensed skills into the repo so every teammate had the exact same guardrails: `clean-code-guard`, `test-guard`, `ponytail`, `swiftui-expert-skill`, `swift-concurrency`, and `swift-testing-expert`. The team later consolidated `clean-code-guard` and `test-guard` into a tailored `digitale-review` skill enforcing Digitale's own layer, design-system, privacy, and Swift Testing rules without bloating prompts.
 
-3. **Grounded iOS 27 / Apple API Lookup ("Look Them Up, Don't Recall Them")**
-   - Prevented outdated API hallucinations on iOS 27 by requiring agents to verify every Apple framework symbol against Xcode documentation search, Apple's Markdown docs (`developer.apple.com` allowlisted in `.claude/settings.json`), WWDC session transcripts, or direct `.swiftinterface` SDK greps before writing code.
+3. **Real-Time Mechanical Guardrails (`scripts/check.sh` + `.claude/settings.json` `PostToolUse` Hook)**
+   - Wired `scripts/check.sh --hook` to run automatically after every `Edit`, `Write`, `XcodeWrite`, and `XcodeUpdate` call—and across all tracked Swift files in CI—blocking 8 failure classes: hardcoded SwiftUI styles outside `DesignSystem/Tokens/`, ViewModels importing `SwiftUI`, missing `#Preview` blocks in `Views/`, vague names (`Manager`, `Helper`, `Utils`, `Common`, `Handler`), logging calls (`print`, `debugPrint`, `dump`, `NSLog`), off-glossary `kid` copy, stale `*Placeholder.swift` files, and hardcoded `DEVELOPMENT_TEAM` overrides in `project.pbxproj`.
 
-4. **Vendored, Hash-Locked Team Skills (`.agents/skills/` + `skills-lock.json`)**
-   - Pinned shared MIT-licensed skills (`ponytail`, `swiftui-expert-skill`, `swift-concurrency`, `swift-testing-expert`) alongside a custom project reviewer (`digitale-review`), keeping agent behavior consistent across Claude Code, Codex, and teammates' machines without bloating every prompt.
-
-5. **Human-in-the-Loop Git & Privacy Boundaries (`.claude/settings.json`)**
-   - Agents default to read-only git commands and must ask human approval before any mutating git operation (`add`, `commit`, `push`, `merge`, `rebase`, `reset`, `checkout`, `switch`, `restore`, `stash`, `clean`, or branch deletion).
-   - Hard `Never` rules prohibit logging children's personal data, writing secrets, adding AI `Co-Authored-By` trailers, or committing personal signing configuration.
-
-6. **Scaled Verification, PR Hand-Off & CI Parity (`.github/pull_request_template.md` + `.github/workflows/ci.yml`)**
-   - Checks scale with change size: docs link-checks → unit tests & `digitale-review` → `#Preview` rendering via Xcode MCP `RenderPreview` → simulator walkthroughs on iPad landscape and largest Dynamic Type.
-   - Every PR fills a structured Definition of Done template citing Apple docs/WWDC sessions and any unchecked items, backed by GitHub Actions on an Apple Silicon `xcode-27` iPad Pro simulator runner executing `scripts/check.sh`, `build`, and `test`.
+4. **Grounded iOS 27 Lookup, Human-Gated Git & Scaled CI Parity**
+   - Agents verify Apple APIs against live documentation (`developer.apple.com` allowlisted) or `.swiftinterface` SDK headers, default to read-only git with explicit approval required for mutating commands, never log children's PII or attach AI `Co-Authored-By` trailers, and scale verification from unit tests and `digitale-review` to `RenderPreview`, iPad landscape / Dynamic Type simulator walkthroughs, `.github/pull_request_template.md`, and Apple Silicon `xcode-27` GitHub Actions CI.
 
 ## My Contributions
 
 1. **Team-Wide Agentic Engineering Workflow & CI Guardrails**
-   - Set up the repository's end-to-end `AGENTS.md` operating system, Claude Code `PostToolUse` edit hooks, vendored skills, and PR/CI gates detailed above.
-   - Eliminated personal Xcode signing conflicts across the 6-contributor repository by moving developer signing and container overrides into gitignored local `.xcconfig` files and enforcing pre-merge checks in `scripts/check.sh` + GitHub Actions that reject accidental `DEVELOPMENT_TEAM` diffs in `project.pbxproj`.
+   - Authored the shared `AGENTS.md` + `CLAUDE.md` rulebook to stop common AI failure modes across a 6-developer team: vendored **`clean-code-guard`** (preventing AI slop and over-abstraction), **`test-guard`** (preventing bloated/tautological tests), **`ponytail`** (smallest YAGNI diff), and Swift 6.4 / SwiftUI / Swift Testing skills (later distilled into `digitale-review`), paired with mandatory iOS 27 SDK doc verification, plan-first ~200-line steps, `RenderPreview` + simulator hand-off checks, and read-only git defaults requiring human approval for writes.
+   - Wired `scripts/check.sh` into both a Claude Code `PostToolUse` edit hook and GitHub Actions (`xcode-27` CI) to mechanically catch hardcoded styles, `SwiftUI` imports in ViewModels, missing `#Preview`s, children's PII logging, vague names, and personal `DEVELOPMENT_TEAM` signing overrides in `project.pbxproj` (moving personal signing into gitignored `Config/Local.xcconfig`).
    - Executed the repository-wide **CocoLemon → Digitale** project, target, and documentation cleanup while keeping the team's registered App ID and CloudKit container continuity intact.
 
 2. **SwiftData Persistence, Schema Migrations & Session Continuity (`FamilySchemaV1`, `FamilyStore`, `Deal`)**
