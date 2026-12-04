@@ -41,7 +41,7 @@ This repository documents my time embracing the Apple ecosystem—spanning both 
 | 3 | [`AppleAcademy-Ch03-Nutrition`](./AppleAcademy-Ch03-Nutrition) | Numo (Gym Nutrition Tracker) | Modular architecture, SwiftUI, health goals |
 | 4 | [`AppleAcademy-Ch04-iStack`](./AppleAcademy-Ch04-iStack) | Distill (iPadOS Painting App) | `CoreGraphics`, `PencilKit`, `AVFoundation`, iPadOS UI |
 | 5 | [`AppleAcademy-Ch05-Sortla`](./AppleAcademy-Ch05-Sortla) | Sortla (Smart Waste-Sorting Kiosk) | YOLOv8 Core ML, `BeliefEngine`, AprilTag gating, Private Cloud Compute judge |
-| 6 (Final) | [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale) | Digitale (Family Screen-Time Deals) | Swift 6, SwiftData migrations, CloudKit sync, Vision & Core ML, CI guardrails |
+| 6 (Final) | [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale) | Digitale (Family Screen-Time Deals) | Swift 6, SwiftData migrations, CloudKit sync, `AGENTS.md` agentic workflow, Vision & Core ML, CI guardrails |
 
 ## Challenge Summaries
 
@@ -64,7 +64,7 @@ An iPadOS application combining CoreGraphics and PencilKit for a responsive canv
 Built with a 5-person team around Bali's three-bin waste rules ([`JavohirMX/waste-sort`](https://github.com/JavohirMX/waste-sort)). Pairs on-device Core ML YOLOv8 segmentation with a multi-frame `BeliefEngine`, fail-closed AprilTag lid gating, and a log-only Private Cloud Compute judge for auditable retraining exports. See [`AppleAcademy-Ch05-Sortla`](./AppleAcademy-Ch05-Sortla).
 
 ### Challenge 6 (Final Challenge) — Digitale (Family Screen-Time Agreements)
-Our final Sunrise Challenge project (`cocolemon`), built by a 6-person team to help parents and children co-create screen-time deals instead of fighting over lockouts. An iPad landscape-first Swift 6 app with zero third-party SDKs, versioned SwiftData migrations, hardened CloudKit sync, multi-developer CI guardrails, and interactive deal sealing ([`digitaleapp.vercel.app`](https://digitaleapp.vercel.app)). See [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale).
+Our final Sunrise Challenge project (`cocolemon`), built by a 6-person team to help parents and children co-create screen-time deals instead of fighting over lockouts. An iPad landscape-first Swift 6 app with zero third-party SDKs, where I set up the team's `AGENTS.md` agentic engineering workflow (`scripts/check.sh` hooks, vendored skills, and `xcode-27` CI) alongside versioned SwiftData migrations, hardened CloudKit sync, and interactive deal sealing ([`digitaleapp.vercel.app`](https://digitaleapp.vercel.app)). See [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale).
 
 ## Getting started
 
