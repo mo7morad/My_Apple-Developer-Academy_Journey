@@ -4,6 +4,7 @@
 
 # Digitale — Guided Family Screen-Time Deals (Final Challenge) 🍋✨
 
+[![Download on the App Store](https://img.shields.io/badge/App%20Store-Digitale-0D96F6?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/id/app/digitale/id6835331964)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](https://developer.apple.com/swift/)
 [![SwiftUI](https://img.shields.io/badge/SwiftUI-blue?style=flat-square&logo=swift)](https://developer.apple.com/xcode/swiftui/)
 [![SwiftData](https://img.shields.io/badge/SwiftData-000000?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com/xcode/swiftdata/)
@@ -11,7 +12,7 @@
 [![Vision & Core ML](https://img.shields.io/badge/Vision%20%26%20Core%20ML-6366F1?style=flat-square&logo=apple&logoColor=white)](https://developer.apple.com/machine-learning/)
 [![Zero 3rd-Party SDKs](https://img.shields.io/badge/3rd--Party%20SDKs-0-22C55E?style=flat-square)](#architecture--privacy-by-design)
 
-[Overview](#overview--the-story) • [Project Facts](#project-facts) • [Family Deal Flow](#the-story--family-deal-flow) • [Architecture](#architecture--privacy-by-design) • [Agentic Workflow](#agentic-engineering-workflow) • [My Contributions](#my-contributions) • [Engineering Highlights](#engineering-highlights--tradeoffs) • [Links](#links--showcase-structure)
+[Overview](#overview--the-story) • [Project Facts](#project-facts) • [Family Deal Flow](#the-story--family-deal-flow) • [Exhibition](#sunrise-festival-exhibition) • [Architecture](#architecture--privacy-by-design) • [Agentic Workflow](#agentic-engineering-workflow) • [My Contributions](#my-contributions) • [Engineering Highlights](#engineering-highlights--tradeoffs) • [Links](#links--showcase-structure)
 
 </div>
 
@@ -37,6 +38,7 @@ Screen-time limits fail when parents impose them one-sidedly without explaining 
 | **Platform & Stack** | iPadOS & iOS · Swift 6 (strict concurrency, `@MainActor` isolation) · SwiftUI · SwiftData · CloudKit · `NSUbiquitousKeyValueStore` · Apple Vision & Core ML · Swift Testing |
 | **Dependencies** | Zero third-party SDKs — 100% native Apple frameworks |
 | **My Role** | Agentic engineering workflow lead (`AGENTS.md`, hooks & vendored skills), persistence & SwiftData migrations, CloudKit / iCloud sync hardening, deal session continuity, CI guardrails, sealing & accessibility polish |
+| **App Store** | [Digitale on the App Store](https://apps.apple.com/id/app/digitale/id6835331964) |
 | **Website** | [digitaleapp.vercel.app](https://digitaleapp.vercel.app) |
 | **Case Study** | [moemorad.vercel.app/work/digitale](https://moemorad.vercel.app/work/digitale/) |
 
@@ -58,6 +60,36 @@ flowchart LR
     </td>
     <td>
       <strong>Co-Use First, Not Surveillance:</strong> Kids pick from custom family mascot avatars (like <em>Koko</em>) and walk through bilingual (English & Indonesian) illustrated stories with synchronized word-by-word narration highlights, interactive quizzes, and drag-and-drop sorting games before agreeing on a rule together.
+    </td>
+  </tr>
+</table>
+
+## Sunrise Festival Exhibition
+
+<div align="center">
+  <img src="ReadmeAssets/exhibition-team.jpg" alt="Team Digitale at the Apple Developer Academy BINUS Bali Sunrise Festival" width="88%" />
+  <br />
+  <em>Team Digitale at the Apple Developer Academy @ BINUS Bali Sunrise Festival.</em>
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="38%">
+      <img src="ReadmeAssets/exhibition-booth.jpg" alt="Digitale Sunrise Festival booth with iPad and MacBook showcase" height="360" />
+      <br />
+      <sub><em>Live Demo Booth — iPad Deal Flow & Showcase</em></sub>
+    </td>
+    <td align="center" valign="top" width="38%">
+      <img src="ReadmeAssets/exhibition-kiosk.jpg" alt="Digitale Sunrise Festival kiosk displaying Learn with Activities" height="360" />
+      <br />
+      <sub><em>Sunrise Festival Kiosk — Learn with Activities</em></sub>
+    </td>
+    <td align="center" valign="top" width="24%">
+      <img src="ReadmeAssets/photobooth-promise.jpg" alt="Digitale Photobooth strip with sealed family promise" height="360" />
+      <br />
+      <sub><em>Digitale Photobooth — Sealed Family Promise</em></sub>
     </td>
   </tr>
 </table>
@@ -137,6 +169,7 @@ flowchart LR
 
 ## Links & Showcase Structure
 
+- **App Store:** [Digitale on the App Store](https://apps.apple.com/id/app/digitale/id6835331964)
 - **Live Website:** [digitaleapp.vercel.app](https://digitaleapp.vercel.app)
 - **Full Engineering Case Study:** [moemorad.vercel.app/work/digitale](https://moemorad.vercel.app/work/digitale/)
 - **Interactive Story Demo Video:** [moemorad.vercel.app/videos/digitale-stories.mp4](https://moemorad.vercel.app/videos/digitale-stories.mp4)
@@ -145,7 +178,11 @@ flowchart LR
 AppleAcademy-Ch06-Digitale/
 ├── README.md
 └── ReadmeAssets/
+    ├── exhibition-booth.jpg
+    ├── exhibition-kiosk.jpg
+    ├── exhibition-team.jpg
     ├── icon.webp
     ├── koko.webp
+    ├── photobooth-promise.jpg
     └── story-scene-og.jpg
 ```

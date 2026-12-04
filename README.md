@@ -64,7 +64,7 @@ An iPadOS application combining CoreGraphics and PencilKit for a responsive canv
 Built with a 5-person team around Bali's three-bin waste rules ([`JavohirMX/waste-sort`](https://github.com/JavohirMX/waste-sort)). Pairs on-device Core ML YOLOv8 segmentation with a multi-frame `BeliefEngine`, fail-closed AprilTag lid gating, and a log-only Private Cloud Compute judge for auditable retraining exports. See [`AppleAcademy-Ch05-Sortla`](./AppleAcademy-Ch05-Sortla).
 
 ### Challenge 6 (Final Challenge) — Digitale (Family Screen-Time Agreements)
-Our final Sunrise Challenge project (`cocolemon`), built by a 6-person team to help parents and children co-create screen-time deals instead of fighting over lockouts. An iPad landscape-first Swift 6 app with zero third-party SDKs, where I set up the team's `AGENTS.md` agentic engineering workflow (`scripts/check.sh` hooks, vendored skills, and `xcode-27` CI) alongside versioned SwiftData migrations, hardened CloudKit sync, and interactive deal sealing ([`digitaleapp.vercel.app`](https://digitaleapp.vercel.app)). See [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale).
+Our final Sunrise Challenge project (`cocolemon`), built by a 6-person team to help parents and children co-create screen-time deals instead of fighting over lockouts. An iPad landscape-first Swift 6 app with zero third-party SDKs, where I set up the team's `AGENTS.md` agentic engineering workflow (`scripts/check.sh` hooks, vendored skills, and `xcode-27` CI) alongside versioned SwiftData migrations, hardened CloudKit sync, and interactive deal sealing ([App Store](https://apps.apple.com/id/app/digitale/id6835331964) · [digitaleapp.vercel.app](https://digitaleapp.vercel.app)). See [`AppleAcademy-Ch06-Digitale`](./AppleAcademy-Ch06-Digitale).
 
 ## Getting started
 
@@ -103,7 +103,7 @@ open waste-sort/waste-sort.xcodeproj
 ```
 
 > [!NOTE]
-> **Challenge 6 (Digitale)** lives in a private team repository (`cocolemon`); you can explore its architecture, visuals, and engineering breakdown in [`AppleAcademy-Ch06-Digitale/README.md`](./AppleAcademy-Ch06-Digitale/README.md) and at [digitaleapp.vercel.app](https://digitaleapp.vercel.app).
+> **Challenge 6 (Digitale)** lives in a private team repository (`cocolemon`) and is live on the [App Store](https://apps.apple.com/id/app/digitale/id6835331964); you can explore its architecture, visuals, and engineering breakdown in [`AppleAcademy-Ch06-Digitale/README.md`](./AppleAcademy-Ch06-Digitale/README.md) and at [digitaleapp.vercel.app](https://digitaleapp.vercel.app).
 
 ## Repository Structure
 
